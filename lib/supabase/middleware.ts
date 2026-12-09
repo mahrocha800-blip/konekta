@@ -1,9 +1,14 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import type { User } from "@supabase/supabase-js";
 
-// Atualiza (refresh) a sessão do Supabase a cada request.
-// Não bloqueia nada: só renova o token quando ele está perto de expirar.
-export async function updateSession(request: NextRequest) {
+// Atualiza (refresh) a sessão do Supabase a cada request e devolve
+// o usuário logado (ou null). Não bloqueia nada: só renova o token
+// quando ele está perto de expirar.
+export async function updateSession(request: NextRequest): Promise<{
+  response: NextResponse;
+  user: User | null;
+}> {
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -27,7 +32,9 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-  return supabaseResponse;
+  return { response: supabaseResponse, user };
 }
