@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const MODULES = [
   "Rede social",
   "Chat",
@@ -9,7 +11,7 @@ const MODULES = [
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#050505] px-6 py-16 font-sans text-zinc-100">
+    <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden bg-[#050505] px-6 py-16 font-sans text-zinc-100">
       {/* Brilhos de fundo: roxo, azul e ciano */}
       <div
         aria-hidden
@@ -48,13 +50,32 @@ export default function Home() {
 
         <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-purple-500/40 bg-purple-500/10 px-4 py-1.5 text-sm font-medium text-purple-200">
           <span className="h-2 w-2 animate-pulse rounded-full bg-cyan-400" />
-          Em construção — Fase 0: Fundação
+          Fase 1: Cadastro, login e perfil
         </p>
 
         <p className="mt-8 max-w-md leading-7 text-zinc-400">
-          A KONEKTA está sendo construída por etapas. Nesta primeira versão
-          a página é só o começo: cadastro, login e perfil chegam na Fase 1.
+          A KONEKTA está sendo construída por etapas. Cadastro, login e
+          perfil já estão no ar — crie sua conta e monte seu perfil.
         </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/cadastro"
+            className="rounded-full px-6 py-3 text-sm font-bold text-white"
+            style={{
+              background:
+                "linear-gradient(135deg, #a855f7 0%, #3b82f6 55%, #22d3ee 100%)",
+            }}
+          >
+            Criar conta
+          </Link>
+          <Link
+            href="/login"
+            className="rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-zinc-200 hover:text-white"
+          >
+            Entrar
+          </Link>
+        </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
           {MODULES.map((m) => (

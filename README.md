@@ -11,7 +11,8 @@ Rede social, chat, vídeos, comunidades, comércio e IA em um único aplicativo.
 
 ## Status
 
-- **Fase 0 — Fundação:** página inicial no ar. Cadastro e login chegam na Fase 1.
+- **Fase 0 — Fundação:** concluída (página inicial, repo, Vercel, Supabase, tabelas).
+- **Fase 1 — Cadastro, login e perfil:** no ar. Auth via Supabase, perfil público, edição com avatar.
 
 ## Desenvolvimento
 
